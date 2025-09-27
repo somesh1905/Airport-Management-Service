@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --bg0: #0b1220;
+  --bg1: #0e1527;
+  --bg2: #121a2e;
+  --card: rgba(255,255,255,0.05);
+  --cardBorder: rgba(255,255,255,0.08);
+  --muted: #9fb0c6;
+  --text: #e6eef7;
+  --brand1: #5aa0ff;
+  --brand2: #7ce2c3;
+  --accent: #ffd166;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 600px at 20% -10%, #1f2a44 0%, transparent 60%),
+              radial-gradient(1000px 500px at 120% 10%, #1b2c3f 0%, transparent 55%),
+              linear-gradient(180deg, var(--bg0), var(--bg2));
+  background-attachment: fixed;
+}
+
+.ams-container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.ams-title {
+  margin: 8px 0 20px;
+  letter-spacing: .4px;
+  font-weight: 800;
+  font-size: clamp(26px, 4.2vw, 40px);
+  line-height: 1.15;
+  background: linear-gradient(90deg, var(--text), var(--brand1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ams-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .ams-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.ams-card {
+  position: relative;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--cardBorder);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+.ams-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.07), transparent 12%);
+}
+
+.ams-section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.ams-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 56px;
+  background: linear-gradient(90deg, var(--brand1), var(--brand2));
+  border-radius: 2px;
+  animation: underline 3.6s ease-in-out infinite;
+}
+
+@keyframes underline {
+  0%, 100% { width: 56px; opacity: .9; }
+  50% { width: 84px; opacity: .6; }
+}
+
+.ams-row { display: flex; gap: 10px; align-items: center; }
+.ams-grow { flex: 1; }
+
+.ams-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--cardBorder);
+  background: rgba(255,255,255,0.03);
+  color: var(--text);
+  padding: 12px 14px;
+  outline: none;
+  transition: box-shadow .2s ease, transform .08s ease, background .2s ease;
+}
+.ams-input:focus {
+  box-shadow: 0 0 0 3px rgba(90, 160, 255, .25), 0 8px 24px rgba(0,0,0,.25);
+  background: rgba(255,255,255,0.06);
+}
+
+.ams-btn {
+  position: relative;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: #0a1220;
+  background: linear-gradient(135deg, var(--brand1), var(--brand2));
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 10px 24px rgba(90,160,255,.25), inset 0 -1px 0 rgba(0,0,0,.12);
+}
+.ams-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+.ams-btn:active { transform: translateY(0); }
+
+.ams-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ams-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--cardBorder);
+  transition: transform .08s ease, background .2s ease, box-shadow .2s ease;
+}
+.ams-item:hover { transform: translateY(-1px); background: rgba(255,255,255,0.06); }
+
+.ams-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #0a1220;
+  background: linear-gradient(135deg, var(--brand2), var(--accent));
+}
+
+.ams-answer { opacity: .98; }
+.ams-answer strong { color: var(--accent); }
+
+.ams-footer {
+  margin-top: 24px;
+  text-align: center;
+  opacity: .7;
+  font-size: 12px;
+}
+
+
